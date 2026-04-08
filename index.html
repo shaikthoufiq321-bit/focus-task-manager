@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Task Manager</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Focus</h1>
+            <p>Master your time, achieve your goals.</p>
+        </header>
+
+        <section class="progress-section" id="progressSection" style="display: none;">
+            <div class="progress-headers">
+                <span>Daily Progress</span>
+                <span id="progressText">0%</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="progressBarFill" style="width: 0%;"></div>
+            </div>
+        </section>
+
+        <section class="task-input-section">
+            <form id="taskForm" class="glass-card">
+                <div class="form-group">
+                    <label for="taskTitle">Task Title</label>
+                    <input type="text" id="taskTitle" placeholder="What do you want to focus on?" required autocomplete="off">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="taskDescription">Description <span class="optional">(Optional)</span></label>
+                        <input type="text" id="taskDescription" placeholder="Brief details..." autocomplete="off">
+                    </div>
+                    
+                    <div class="form-group config-duration">
+                        <label for="taskDuration">Duration <span class="optional">(min)</span></label>
+                        <input type="number" id="taskDuration" min="1" max="120" value="25" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Add Focus Task</button>
+            </form>
+        </section>
+
+        <section class="task-list-section">
+            <div id="emptyState" class="empty-state">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <h3>No active tasks</h3>
+                <p>Add a task above to start your focus session.</p>
+            </div>
+            
+            <div id="taskList" class="task-list">
+                <!-- Task Cards will be generated here by app.js -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Completion Toast -->
+    <div id="toast" class="toast hidden">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        <span id="toastMessage">Task Completed!</span>
+    </div>
+
+    <!-- JS -->
+    <script src="app.js"></script>
+</body>
+</html>
